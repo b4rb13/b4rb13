@@ -37,7 +37,7 @@ Dealing **Blot** and **Durak** from one shared rules engine, so the same table w
 
 <div align="center">
 
-[website](https://b4rb13-website.vercel.app) · [dotquilt.dev](https://dotquilt.dev) · [npm](https://www.npmjs.com/package/dotquilt)
+[website](https://b4rb13.space) · [dotquilt.dev](https://dotquilt.dev) · [npm](https://www.npmjs.com/package/dotquilt)
 
 <sub><code>· · · — · —</code>&nbsp; end of transmission</sub>
 
