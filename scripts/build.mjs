@@ -83,8 +83,8 @@ text{font:500 12px ${FONT};fill:var(--sub);letter-spacing:.04em}
 @keyframes bl{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}circle.b{opacity:.09}circle.l{opacity:1;fill:var(--acc)}.m{opacity:.85}.s1{opacity:0}.s2{opacity:1}}
 </style>
-<text class="s1" x="9" y="20">loading profile<tspan class="blink">_</tspan></text>
-<text class="s2" x="9" y="20"><tspan class="ok">●</tspan> handed over</text>
+<text class="s1" x="9" y="20">03:07. production is down<tspan class="blink">_</tspan></text>
+<text class="s2" x="9" y="20"><tspan class="ok">●</tspan> 04:12. fixed, shipped, postmortem written</text>
 ${dots}
 ${morse}
 </svg>`;
@@ -142,6 +142,43 @@ text{font:500 11px ${FONT};fill:var(--sub);letter-spacing:.08em}
 ${Array.from({ length: 34 }, (_, i) => `<circle class="hole" cx="${136 + i * 21}" cy="${cy + 16}" r="1.6"/>`).join("")}
 ${tape}
 <text x="${W - 32}" y="${cy - 8}" text-anchor="end">RX</text>
+</svg>`;
+}
+
+/* ───────────────────────── site banner ───────────────────────── */
+function site(t) {
+  const W = 846, H = 132;
+  let seed = 13, bits = "";
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let r = 0; r < 6; r++) {
+    let row = "";
+    for (let c = 0; c < 42; c++) row += rnd() > 0.5 ? "1" : "0";
+    bits += `<text class="bit" x="470" y="${28 + r * 17}" style="animation-delay:${n(r * 0.7)}s">${row}</text>`;
+  }
+  const leg = (x, d) => `<path class="leg" d="M${x} -5l${d} -5M${x} 5l${d} 5" style="animation-delay:${x % 2 ? 0 : 0.15}s"/>`;
+  const bug = `<g class="bug"><g transform="translate(0,72)">${leg(-5, -2)}${leg(0, 0)}${leg(5, 2)}<circle cx="9" cy="0" r="4.5" fill="var(--text)"/><ellipse cx="0" cy="0" rx="9" ry="7.5" fill="#e5484d"/><path d="M-9 0H8" stroke="var(--text)" stroke-width="1"/><circle cx="-3" cy="-3.5" r="1.6" fill="var(--text)"/><circle cx="3" cy="-3" r="1.4" fill="var(--text)"/><circle cx="-2" cy="3.5" r="1.6" fill="var(--text)"/><circle cx="4" cy="3.2" r="1.3" fill="var(--text)"/></g></g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="b4rb13.space: 03:07, production is down. Scroll down to go in. A ladybug crawls through a field of ones and zeros.">
+<style>
+${vars(t)}
+.t{font:600 19px ${SANS};fill:var(--text)}
+.d{font:400 13px ${SANS};fill:var(--sub)}
+.c{font:500 12px ${FONT};fill:var(--warm)}
+.g{font:500 10px ${FONT};fill:var(--acc);letter-spacing:.08em}
+.bit{font:500 11px ${FONT};fill:var(--dim);letter-spacing:.14em;opacity:.3;animation:bit 5s ease-in-out infinite}
+@keyframes bit{50%{opacity:.55}}
+.bug{animation:bug 16s linear infinite}
+@keyframes bug{0%{transform:translate(462px,0);opacity:0}4%{opacity:1}30%{transform:translate(580px,-14px)}60%{transform:translate(700px,10px)}94%{opacity:1}100%{transform:translate(826px,-6px);opacity:0}}
+.leg{stroke:var(--text);stroke-width:1.2;stroke-linecap:round;fill:none;animation:leg .3s steps(2,end) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes leg{50%{transform:skewX(18deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.bug{transform:translate(640px,0)}}
+</style>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text class="g" x="24" y="32">START HERE</text>
+<text class="t" x="24" y="62">b4rb13.space</text>
+<text class="c" x="24" y="86">// 03:07. production is down. scroll down to go in.</text>
+<text class="d" x="24" y="108">Somewhere in the ones and zeros is the real bug.</text>
+${bits}
+${bug}
 </svg>`;
 }
 
@@ -299,6 +336,7 @@ ${a.css}
 for (const [name, t] of Object.entries(THEMES)) {
   writeFileSync(join(OUT, `header-${name}.svg`), header(t));
   writeFileSync(join(OUT, `lamp-${name}.svg`), lamp(t));
+  writeFileSync(join(OUT, `site-${name}.svg`), site(t));
   for (const c of CARDS) writeFileSync(join(OUT, `card-${c.id}-${name}.svg`), card(c, t));
 }
-console.log("built", Object.keys(THEMES).length * (2 + CARDS.length), "svgs →", OUT);
+console.log("built", Object.keys(THEMES).length * (3 + CARDS.length), "svgs →", OUT);

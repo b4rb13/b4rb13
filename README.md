@@ -1,10 +1,10 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" alt="b4rb13, loading as a grid of dots and then handing over to the name, with its Morse code underneath" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" alt="b4rb13: production goes down at 03:07 as a grid of loading dots, then is fixed at 04:12 as the dots hand over to the name, with its Morse code underneath" width="100%"></picture>
 
 </div>
 
-I build things for the browser that are more fun than they strictly need to be: loaders that turn into your content, chess that argues with a deck of cards, a Morse tree you can telegraph a friend on.
+**Derenik Khachatryan**, lead full-stack and AI engineer. By day I lead teams and build AI into products as engineering, not vibes: evals before demos. The rest of the time I build things for the browser that are more fun than they strictly need to be: loaders that turn into your content, chess that argues with a deck of cards, a Morse tree you can telegraph a friend on.
 
 Mostly TypeScript. Next.js, Web Components, Three.js, Cloudflare Durable Objects, and Blender when a project needs something that doesn't exist yet.
 
@@ -13,6 +13,10 @@ Mostly TypeScript. Next.js, Web Components, Three.js, Cloudflare Durable Objects
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lamp-dark.svg"><img src="assets/lamp-light.svg" alt="A signal lamp blinking a short message in Morse code onto a paper tape" width="100%"></picture>
 
 <sub>The lamp is saying something. If you can't read it yet, <a href="https://morse-tree.click">Morse Tree</a> will teach you in an evening. Once you can, do what it says there.</sub>
+
+<br>
+
+<a href="https://b4rb13.space"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/site-dark.svg"><img src="assets/site-light.svg" alt="b4rb13.space: 03:07, production is down. Scroll down to go in." width="100%"></picture></a>
 
 <br>
 
@@ -37,7 +41,7 @@ Dealing **Blot** and **Durak** from one shared rules engine, so the same table w
 
 <div align="center">
 
-[website](https://b4rb13.space) · [dotquilt.dev](https://dotquilt.dev) · [npm](https://www.npmjs.com/package/dotquilt)
+[b4rb13.space](https://b4rb13.space) · [LinkedIn](https://linkedin.com/in/derenik-khachatryan/) · [Telegram](https://t.me/derkhachatryan) · [npm](https://www.npmjs.com/package/dotquilt)
 
 <sub><code>· · · — · —</code>&nbsp; end of transmission</sub>
 
