@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 196" width="416" height="196" role="img" aria-label="Bulbulator: A glass playground you control with your microphone. Friends can join.">
+<style>
+:root{--dim:#6b7785;--acc:#2f6f74;--warm:#b86a12;--text:#1b2230;--sub:#5c6773;--line:#d0d7de;--card:#f6f8fa}
+.t{font:600 19px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:var(--text)}
+.d{font:400 13px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:var(--sub)}
+.g{font:500 10px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:var(--acc);letter-spacing:.08em;text-transform:uppercase}
+.bb{opacity:0;animation:bb 3s ease-in infinite both}@keyframes bb{0%{opacity:0;transform:translateY(0)}15%{opacity:1}80%{opacity:.8}100%{opacity:0;transform:translateY(-34px)}}
+.bs{opacity:0;animation:bs 6s ease-out infinite both;transform-box:fill-box;transform-origin:center}@keyframes bs{0%{opacity:0;transform:scale(.4)}25%{opacity:.3}100%{opacity:0;transform:scale(1.9) translateX(14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="415" height="195" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<g transform="translate(0,2)"><path d="M60 20h24v20c0 6 22 12 22 30a14 14 0 0 1-14 14H52a14 14 0 0 1-14-14c0-18 22-24 22-30z" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/><path d="M41 62h62" stroke="var(--acc)" stroke-width="1" opacity=".5"/><circle class="bb" cx="56" cy="78" r="3" fill="none" stroke="var(--warm)" stroke-width="1.3" style="animation-delay:0s"/><circle class="bb" cx="70" cy="78" r="4.5" fill="none" stroke="var(--warm)" stroke-width="1.3" style="animation-delay:0.7s"/><circle class="bb" cx="84" cy="78" r="2.6" fill="none" stroke="var(--warm)" stroke-width="1.3" style="animation-delay:1.3s"/><circle class="bb" cx="64" cy="78" r="2.2" fill="none" stroke="var(--warm)" stroke-width="1.3" style="animation-delay:1.9s"/><circle class="bb" cx="78" cy="78" r="3.4" fill="none" stroke="var(--warm)" stroke-width="1.3" style="animation-delay:2.5s"/><circle class="bb" cx="90" cy="78" r="2" fill="none" stroke="var(--warm)" stroke-width="1.3" style="animation-delay:0.4s"/><circle class="bs" cx="130" cy="40" r="6" fill="var(--dim)" style="animation-delay:0s"/><circle class="bs" cx="150" cy="34" r="9" fill="var(--dim)" style="animation-delay:0.5s"/><circle class="bs" cx="172" cy="44" r="12" fill="var(--dim)" style="animation-delay:1s"/><circle class="bs" cx="196" cy="36" r="6" fill="var(--dim)" style="animation-delay:1.5s"/><circle class="bs" cx="222" cy="42" r="9" fill="var(--dim)" style="animation-delay:2s"/><circle class="bs" cx="248" cy="38" r="12" fill="var(--dim)" style="animation-delay:2.5s"/></g>
+<text class="g" x="394" y="30" text-anchor="end">3d toy</text>
+<text class="t" x="24" y="128">Bulbulator</text>
+<text class="d" x="24" y="152">A glass playground you control with</text>
+<text class="d" x="24" y="170">your microphone. Friends can join.</text>
+</svg>

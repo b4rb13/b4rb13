@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 196" width="416" height="196" role="img" aria-label="Project 3008: The game everyone is waiting for, on PC, today. Runs at a cinematic 5 FPS.">
+<style>
+:root{--dim:#6b7785;--acc:#2f6f74;--warm:#b86a12;--text:#1b2230;--sub:#5c6773;--line:#d0d7de;--card:#f6f8fa}
+.t{font:600 19px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:var(--text)}
+.d{font:400 13px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:var(--sub)}
+.g{font:500 10px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:var(--acc);letter-spacing:.08em;text-transform:uppercase}
+.p-car{animation:pcar 6s steps(30,end) infinite}@keyframes pcar{from{transform:translateX(18px)}to{transform:translateX(262px)}}
+.p-w{animation:pw 2.4s steps(1,end) infinite}@keyframes pw{50%{opacity:.15}}
+.p-fps{animation:pf 1.2s steps(1,end) infinite}@keyframes pf{0%{opacity:1}70%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="415" height="195" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<g transform="translate(0,2)"><rect x="24" y="52" width="14" height="22" fill="var(--dim)" opacity=".22"/><rect x="42" y="36" width="14" height="38" fill="var(--dim)" opacity=".22"/><rect class="p-w" x="46" y="42" width="3" height="3" fill="var(--warm)" style="animation-delay:0.3s"/><rect x="60" y="60" width="14" height="14" fill="var(--dim)" opacity=".22"/><rect x="78" y="26" width="14" height="48" fill="var(--dim)" opacity=".22"/><rect x="96" y="44" width="14" height="30" fill="var(--dim)" opacity=".22"/><rect class="p-w" x="100" y="50" width="3" height="3" fill="var(--warm)" style="animation-delay:1.2s"/><rect x="114" y="56" width="14" height="18" fill="var(--dim)" opacity=".22"/><rect x="132" y="32" width="14" height="42" fill="var(--dim)" opacity=".22"/><rect x="150" y="48" width="14" height="26" fill="var(--dim)" opacity=".22"/><rect class="p-w" x="154" y="54" width="3" height="3" fill="var(--warm)" style="animation-delay:2.1s"/><rect x="168" y="40" width="14" height="34" fill="var(--dim)" opacity=".22"/><rect x="186" y="62" width="14" height="12" fill="var(--dim)" opacity=".22"/><rect x="204" y="30" width="14" height="44" fill="var(--dim)" opacity=".22"/><rect class="p-w" x="208" y="36" width="3" height="3" fill="var(--warm)" style="animation-delay:3s"/><rect x="222" y="54" width="14" height="20" fill="var(--dim)" opacity=".22"/><rect x="240" y="44" width="14" height="30" fill="var(--dim)" opacity=".22"/><rect x="258" y="58" width="14" height="16" fill="var(--dim)" opacity=".22"/><rect class="p-w" x="262" y="64" width="3" height="3" fill="var(--warm)" style="animation-delay:3.9s"/><rect x="24" y="76" width="252" height="1.5" fill="var(--line)"/><g class="p-car"><rect x="0" y="66" width="22" height="7" rx="2" fill="var(--acc)"/><rect x="5" y="61" width="11" height="6" rx="2" fill="var(--acc)"/><circle cx="5" cy="74" r="2.6" fill="var(--text)"/><circle cx="17" cy="74" r="2.6" fill="var(--text)"/></g><text class="p-fps" x="276" y="32" text-anchor="end" font-size="11" fill="var(--warm)" style="font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace">5 FPS</text></g>
+<text class="g" x="394" y="30" text-anchor="end">do not play it</text>
+<text class="t" x="24" y="128">Project 3008</text>
+<text class="d" x="24" y="152">The game everyone is waiting for, on PC,</text>
+<text class="d" x="24" y="170">today. Runs at a cinematic 5 FPS.</text>
+</svg>
