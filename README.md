@@ -29,6 +29,7 @@ Mostly TypeScript. Next.js, Web Components, Three.js, Cloudflare Durable Objects
 <a href="https://project-3008.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-project-3008-dark.svg"><img src="assets/card-project-3008-light.svg" alt="Project 3008: the game everyone is waiting for, on PC, today. Runs at a cinematic 5 FPS." width="49%"></picture></a>
 <a href="https://codm-thumbnail-generator.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-gamethumb-dark.svg"><img src="assets/card-gamethumb-light.svg" alt="GameThumb: YouTube thumbnails from an AI that knows the game skins and maps." width="49%"></picture></a>
 <a href="https://bulbulator-ten.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-bulbulator-dark.svg"><img src="assets/card-bulbulator-light.svg" alt="Bulbulator: a 3D glass playground you control with your microphone." width="49%"></picture></a>
+<a href="https://wheelstore.autos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/wide-wheels-dark.svg"><img src="assets/wide-wheels-light.svg" alt="Wheels Store: a wheel shop where Rover, a robot on wheels, tells you what fits your car." width="99%"></picture></a>
 </p>
 
 <br>

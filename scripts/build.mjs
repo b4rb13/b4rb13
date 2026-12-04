@@ -182,6 +182,66 @@ ${bug}
 </svg>`;
 }
 
+/* ───────────────────────── wheels store (wide) ───────────────────────── */
+function wheels(t) {
+  const W = 846, H = 150, gy = 118;
+  const wheel = (cx) => {
+    let sp = "";
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 72 * Math.PI) / 180;
+      sp += `<path d="M${cx} ${gy - 15}L${n(cx + Math.cos(a) * 11)} ${n(gy - 15 + Math.sin(a) * 11)}" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/>`;
+    }
+    return `<g class="wh"><circle cx="${cx}" cy="${gy - 15}" r="15" fill="var(--text)"/><circle cx="${cx}" cy="${gy - 15}" r="11" fill="var(--card)"/>${sp}<circle cx="${cx}" cy="${gy - 15}" r="3.2" fill="var(--warm)"/></g>`;
+  };
+  let road = "";
+  for (let i = 0; i < 12; i++) road += `<rect x="${440 + i * 40}" y="${gy + 9}" width="18" height="2" rx="1" fill="var(--line)"/>`;
+  const rover = `<g class="rv">
+<path d="M585 44V30" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/><circle class="ant" cx="585" cy="27" r="3.5" fill="var(--warm)"/>
+<rect x="558" y="44" width="54" height="34" rx="10" fill="var(--text)"/>
+<rect x="564" y="50" width="42" height="22" rx="6" fill="var(--card)"/>
+<g class="eye"><rect x="573" y="55" width="6" height="12" rx="3" fill="var(--acc)"/><rect x="591" y="55" width="6" height="12" rx="3" fill="var(--acc)"/></g>
+<rect x="580" y="78" width="10" height="8" fill="var(--dim)"/>
+<rect x="540" y="84" width="90" height="16" rx="8" fill="var(--acc)"/>
+<rect x="616" y="89" width="9" height="5" rx="2.5" fill="var(--warm)"/>
+</g>`;
+  const bubble = `<g><path d="M650 38h150a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H668l-12 10 3-10h-9a8 8 0 0 1-8-8V46a8 8 0 0 1 8-8z" fill="var(--card)" stroke="var(--line)"/>
+<text class="b b1" x="725" y="62" text-anchor="middle">5×112, ET 40?</text><text class="b b2" x="725" y="62" text-anchor="middle">it fits. roll out.</text></g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Wheels Store: a wheel shop where Rover, a robot on wheels, tells you what fits your car">
+<style>
+${vars(t)}
+.t{font:600 19px ${SANS};fill:var(--text)}
+.d{font:400 13px ${SANS};fill:var(--sub)}
+.g{font:500 10px ${FONT};fill:var(--acc);letter-spacing:.08em}
+.b{font:500 12px ${FONT};fill:var(--text)}
+.wh{animation:wh 1.6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wh{to{transform:rotate(360deg)}}
+.road{animation:road 1.2s linear infinite}
+@keyframes road{to{transform:translateX(-40px)}}
+.rv{animation:rv .8s ease-in-out infinite}
+@keyframes rv{50%{transform:translateY(-1.5px)}}
+.eye{animation:eye 4s steps(1,end) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes eye{0%{transform:scaleY(1)}46%{transform:scaleY(.15)}49%{transform:scaleY(1)}}
+.ant{animation:ant 1.4s steps(1,end) infinite}
+@keyframes ant{50%{opacity:.25}}
+.b1{animation:b1 7s steps(1,end) infinite}.b2{opacity:0;animation:b2 7s steps(1,end) infinite}
+@keyframes b1{0%{opacity:1}45%{opacity:0}}
+@keyframes b2{0%{opacity:0}50%{opacity:1}95%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<clipPath id="c"><rect x="430" y="0" width="400" height="${H}"/></clipPath>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<text class="g" x="24" y="34">AI · COMMERCE</text>
+<text class="t" x="24" y="68">Wheels Store</text>
+<text class="d" x="24" y="94">A wheel shop where a robot on wheels tells you</text>
+<text class="d" x="24" y="112">what actually fits your car. Ask Rover.</text>
+<g clip-path="url(#c)"><g class="road">${road}</g></g>
+<rect x="430" y="${gy}" width="392" height="1.5" fill="var(--line)"/>
+${rover}
+${wheel(558)}${wheel(612)}
+${bubble}
+</svg>`;
+}
+
 /* ───────────────────────── cards ───────────────────────── */
 const ART = {
   dotquilt() {
@@ -337,6 +397,7 @@ for (const [name, t] of Object.entries(THEMES)) {
   writeFileSync(join(OUT, `header-${name}.svg`), header(t));
   writeFileSync(join(OUT, `lamp-${name}.svg`), lamp(t));
   writeFileSync(join(OUT, `site-${name}.svg`), site(t));
+  writeFileSync(join(OUT, `wide-wheels-${name}.svg`), wheels(t));
   for (const c of CARDS) writeFileSync(join(OUT, `card-${c.id}-${name}.svg`), card(c, t));
 }
-console.log("built", Object.keys(THEMES).length * (3 + CARDS.length), "svgs →", OUT);
+console.log("built", Object.keys(THEMES).length * (4 + CARDS.length), "svgs →", OUT);
