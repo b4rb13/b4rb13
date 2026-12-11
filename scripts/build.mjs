@@ -206,13 +206,7 @@ function wheels(t) {
 </g>`;
   const bubble = `<g><path d="M650 38h150a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H668l-12 10 3-10h-9a8 8 0 0 1-8-8V46a8 8 0 0 1 8-8z" fill="var(--card)" stroke="var(--line)"/>
 <text class="b b1" x="725" y="62" text-anchor="middle">5×112, ET 40?</text><text class="b b2" x="725" y="62" text-anchor="middle">it fits. roll out.</text></g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Wheels Store: a wheel shop where Rover, a robot on wheels, tells you what fits your car">
-<style>
-${vars(t)}
-.t{font:600 19px ${SANS};fill:var(--text)}
-.d{font:400 13px ${SANS};fill:var(--sub)}
-.g{font:500 10px ${FONT};fill:var(--acc);letter-spacing:.08em}
-.b{font:500 12px ${FONT};fill:var(--text)}
+  const css = `.b{font:500 12px ${FONT};fill:var(--text)}
 .wh{animation:wh 1.6s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes wh{to{transform:rotate(360deg)}}
 .road{animation:road 1.2s linear infinite}
@@ -225,7 +219,15 @@ ${vars(t)}
 @keyframes ant{50%{opacity:.25}}
 .b1{animation:b1 7s steps(1,end) infinite}.b2{opacity:0;animation:b2 7s steps(1,end) infinite}
 @keyframes b1{0%{opacity:1}45%{opacity:0}}
-@keyframes b2{0%{opacity:0}50%{opacity:1}95%{opacity:0}}
+@keyframes b2{0%{opacity:0}50%{opacity:1}95%{opacity:0}}`;
+  if (!t) return { css, svg: `<clipPath id="c"><rect x="430" y="0" width="400" height="${H}"/></clipPath><g transform="translate(-285.6,0.7) scale(.72)"><g clip-path="url(#c)"><g class="road">${road}</g></g><rect x="430" y="${gy}" width="392" height="1.5" fill="var(--line)"/>${rover}${wheel(558)}${wheel(612)}${bubble}</g>` };
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Wheels Store: a wheel shop where Rover, a robot on wheels, tells you what fits your car">
+<style>
+${vars(t)}
+.t{font:600 19px ${SANS};fill:var(--text)}
+.d{font:400 13px ${SANS};fill:var(--sub)}
+.g{font:500 10px ${FONT};fill:var(--acc);letter-spacing:.08em}
+${css}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <clipPath id="c"><rect x="430" y="0" width="400" height="${H}"/></clipPath>
@@ -244,6 +246,24 @@ ${bubble}
 
 /* ───────────────────────── cards ───────────────────────── */
 const ART = {
+  rover: () => wheels(null),
+  astra() {
+    let seed = 63, s = "";
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let i = 0; i < 26; i++)
+      s += `<circle class="as-s" cx="${n(26 + rnd() * 236)}" cy="${n(22 + rnd() * 68)}" r="${n(0.7 + rnd() * 1.1)}" fill="var(--dim)" style="animation-delay:${n(rnd() * 4)}s"/>`;
+    const orbit = (rx, ry, rot, dur, col, r) =>
+      `<g transform="rotate(${rot} 150 56)"><ellipse cx="150" cy="56" rx="${rx}" ry="${ry}" fill="none" stroke="var(--line)" stroke-width="1.2"/><circle r="${r}" fill="var(--${col})"><animateMotion dur="${dur}s" repeatCount="indefinite" path="M${150 - rx},56a${rx},${ry} 0 1,0 ${rx * 2},0a${rx},${ry} 0 1,0 ${-rx * 2},0"/></circle></g>`;
+    s += orbit(58, 19, -18, 6, "acc", 3.2) + orbit(96, 31, 10, 11, "warm", 2.6);
+    s += `<circle class="as-c" cx="150" cy="56" r="9" fill="var(--text)"/><circle cx="150" cy="56" r="4" fill="var(--card)"/>`;
+    s += `<rect x="272" y="24" width="3" height="64" rx="1.5" fill="var(--line)"/><rect class="as-t" x="272" y="24" width="3" height="18" rx="1.5" fill="var(--acc)"/>`;
+    return {
+      css: `.as-s{animation:ass 4s ease-in-out infinite}@keyframes ass{50%{opacity:.2}}
+.as-t{animation:ast 9s ease-in-out infinite alternate}@keyframes ast{to{transform:translateY(46px)}}
+.as-c{animation:asc 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes asc{50%{transform:scale(1.12)}}`,
+      svg: s,
+    };
+  },
   dotquilt() {
     let s = "";
     const rows = [[0, 150], [1, 250], [2, 200]];
@@ -371,6 +391,8 @@ const CARDS = [
   { id: "project-3008", art: "p3008", title: "Project 3008", tag: "do not play it", lines: ["The game everyone is waiting for, on PC,", "today. Runs at a cinematic 5 FPS."] },
   { id: "gamethumb", art: "gamethumb", title: "GameThumb", tag: "ai", lines: ["YouTube thumbnails from an AI that", "actually knows the game's skins and maps."] },
   { id: "bulbulator", art: "bulbulator", title: "Bulbulator", tag: "3d toy", lines: ["A glass playground you control with", "your microphone. Friends can join."] },
+  { id: "wheels-store", art: "rover", title: "Wheels Store", tag: "ai shop", lines: ["A wheel shop where a robot on wheels", "tells you what actually fits your car."] },
+  { id: "astra", art: "astra", title: "Astra, scrolled", tag: "3d · fan-made", lines: ["The GPT-6.3 Astra launch film, rebuilt as a", "3D scene you scroll and orbit through."] },
 ];
 
 function card(c, t) {
@@ -397,7 +419,6 @@ for (const [name, t] of Object.entries(THEMES)) {
   writeFileSync(join(OUT, `header-${name}.svg`), header(t));
   writeFileSync(join(OUT, `lamp-${name}.svg`), lamp(t));
   writeFileSync(join(OUT, `site-${name}.svg`), site(t));
-  writeFileSync(join(OUT, `wide-wheels-${name}.svg`), wheels(t));
   for (const c of CARDS) writeFileSync(join(OUT, `card-${c.id}-${name}.svg`), card(c, t));
 }
-console.log("built", Object.keys(THEMES).length * (4 + CARDS.length), "svgs →", OUT);
+console.log("built", Object.keys(THEMES).length * (3 + CARDS.length), "svgs →", OUT);

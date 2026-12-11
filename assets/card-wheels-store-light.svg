@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 196" width="416" height="196" role="img" aria-label="Wheels Store: A wheel shop where a robot on wheels tells you what actually fits your car.">
+<style>
+:root{--dim:#6b7785;--acc:#2f6f74;--warm:#b86a12;--text:#1b2230;--sub:#5c6773;--line:#d0d7de;--card:#f6f8fa}
+.t{font:600 19px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:var(--text)}
+.d{font:400 13px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:var(--sub)}
+.g{font:500 10px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:var(--acc);letter-spacing:.08em;text-transform:uppercase}
+.b{font:500 12px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:var(--text)}
+.wh{animation:wh 1.6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wh{to{transform:rotate(360deg)}}
+.road{animation:road 1.2s linear infinite}
+@keyframes road{to{transform:translateX(-40px)}}
+.rv{animation:rv .8s ease-in-out infinite}
+@keyframes rv{50%{transform:translateY(-1.5px)}}
+.eye{animation:eye 4s steps(1,end) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes eye{0%{transform:scaleY(1)}46%{transform:scaleY(.15)}49%{transform:scaleY(1)}}
+.ant{animation:ant 1.4s steps(1,end) infinite}
+@keyframes ant{50%{opacity:.25}}
+.b1{animation:b1 7s steps(1,end) infinite}.b2{opacity:0;animation:b2 7s steps(1,end) infinite}
+@keyframes b1{0%{opacity:1}45%{opacity:0}}
+@keyframes b2{0%{opacity:0}50%{opacity:1}95%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="415" height="195" rx="12" fill="var(--card)" stroke="var(--line)"/>
+<g transform="translate(0,2)"><clipPath id="c"><rect x="430" y="0" width="400" height="150"/></clipPath><g transform="translate(-285.6,0.7) scale(.72)"><g clip-path="url(#c)"><g class="road"><rect x="440" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="480" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="520" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="560" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="600" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="640" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="680" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="720" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="760" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="800" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="840" y="127" width="18" height="2" rx="1" fill="var(--line)"/><rect x="880" y="127" width="18" height="2" rx="1" fill="var(--line)"/></g></g><rect x="430" y="118" width="392" height="1.5" fill="var(--line)"/><g class="rv">
+<path d="M585 44V30" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/><circle class="ant" cx="585" cy="27" r="3.5" fill="var(--warm)"/>
+<rect x="558" y="44" width="54" height="34" rx="10" fill="var(--text)"/>
+<rect x="564" y="50" width="42" height="22" rx="6" fill="var(--card)"/>
+<g class="eye"><rect x="573" y="55" width="6" height="12" rx="3" fill="var(--acc)"/><rect x="591" y="55" width="6" height="12" rx="3" fill="var(--acc)"/></g>
+<rect x="580" y="78" width="10" height="8" fill="var(--dim)"/>
+<rect x="540" y="84" width="90" height="16" rx="8" fill="var(--acc)"/>
+<rect x="616" y="89" width="9" height="5" rx="2.5" fill="var(--warm)"/>
+</g><g class="wh"><circle cx="558" cy="103" r="15" fill="var(--text)"/><circle cx="558" cy="103" r="11" fill="var(--card)"/><path d="M558 103L569 103" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><path d="M558 103L561.4 113.46" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><path d="M558 103L549.1 109.47" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><path d="M558 103L549.1 96.53" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><path d="M558 103L561.4 92.54" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><circle cx="558" cy="103" r="3.2" fill="var(--warm)"/></g><g class="wh"><circle cx="612" cy="103" r="15" fill="var(--text)"/><circle cx="612" cy="103" r="11" fill="var(--card)"/><path d="M612 103L623 103" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><path d="M612 103L615.4 113.46" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><path d="M612 103L603.1 109.47" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><path d="M612 103L603.1 96.53" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><path d="M612 103L615.4 92.54" stroke="var(--dim)" stroke-width="2" stroke-linecap="round"/><circle cx="612" cy="103" r="3.2" fill="var(--warm)"/></g><g><path d="M650 38h150a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H668l-12 10 3-10h-9a8 8 0 0 1-8-8V46a8 8 0 0 1 8-8z" fill="var(--card)" stroke="var(--line)"/>
+<text class="b b1" x="725" y="62" text-anchor="middle">5×112, ET 40?</text><text class="b b2" x="725" y="62" text-anchor="middle">it fits. roll out.</text></g></g></g>
+<text class="g" x="394" y="30" text-anchor="end">ai shop</text>
+<text class="t" x="24" y="128">Wheels Store</text>
+<text class="d" x="24" y="152">A wheel shop where a robot on wheels</text>
+<text class="d" x="24" y="170">tells you what actually fits your car.</text>
+</svg>
